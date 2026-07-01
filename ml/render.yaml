@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: energy-ml-backend
+    env: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app:app --host 0.0.0.0 --port 10000
+    envVars:
+      - key: DB_HOST
+        value: YOUR_DB_HOST
+      - key: DB_NAME
+        value: YOUR_DB_NAME
+      - key: DB_USER
+        value: YOUR_DB_USERNAME
+      - key: DB_PASS
+        value: YOUR_DB_PASSWORD
+      - key: DB_PORT
+        value: 5432
